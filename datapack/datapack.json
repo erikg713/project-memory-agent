@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "project": "Erik projects (Sentenial-X et al.)",
+  "version": 15,
+  "created": "2026-12-24",
+  "standards": [
+    {
+      "title": "Real, not simulated",
+      "text": "Everything built is REAL: 100% correct apps with real-world value, no simulations or placeholders, always launch ready. Where a part needs Erik's key/account/tap, name that exact gate instead of faking it.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Erik, 2026-11-11 / 2026-12-06",
+      "forbidden_patterns": [
+        "\\bTODO:\\s*implement\\b",
+        "fake[_ ]pass",
+        "mock_auth"
+      ],
+      "required_patterns": [],
+      "tags": [
+        "quality",
+        "launch"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "standard-real-not-simulated-d3bbe8",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "No secrets in chat, markdown, or code",
+      "text": "Secrets never go in chat or in .md files. MCP secrets come from env/.env, never hardcoded.",
+      "severity": "critical",
+      "scope": [
+        "**/*.md",
+        "**/*.py",
+        "**/*.js",
+        "**/*.ts"
+      ],
+      "rationale": "",
+      "forbidden_patterns": [
+        "(?i)(api[_-]?key|secret|password)\\s*=\\s*['\\\"][A-Za-z0-9_\\-]{16,}['\\\"]"
+      ],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "secrets"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "standard-no-secrets-in-chat-markdown-or-code-43c8ec",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Fail closed",
+      "text": "Security code fails closed: missing operator key, webhook secret, or attestation means refuse (401/503), never allow.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Sentenial-X production pattern: operator-gated reads, webhook fail-closed pending WEBHOOK_SECRET",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "sentenial-x"
+      ],
+      "source": "~/MEMORY.md Sentenial-X production state",
+      "id": "standard-fail-closed-5d5b70",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Pi naming rule",
+      "text": "Pi cannot be first in a Pi app's name; use Pi at the end or absent (e.g. Plinko-on-Pi).",
+      "severity": "high",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "pi",
+        "naming"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "standard-pi-naming-rule-1bc02d",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Pi apps separate",
+      "text": "Pi apps stay separate: Pi is for Pi. Do not fold Pi apps into the AI ecosystem/platform or other non-Pi products.",
+      "severity": "high",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Erik, 2026-12-15",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "pi",
+        "architecture"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "standard-pi-apps-separate-63d8eb",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Separate products, databases, accounts",
+      "text": "Distinct products stay distinct, including data and accounts: separate databases/payment accounts per product; combine only on Erik's explicit say-so.",
+      "severity": "high",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Revenue Rescue separation 2026-12-18; separate Atlas databases 2026-12-20",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "architecture",
+        "data"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "standard-separate-products-databases-accounts-4ca4da",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Mode gating and dry-run discipline",
+      "text": "Mode-gated modules: passive mode never triggers auth testing or exploitation; scope is enforced by the platform, dry-run means zero network traffic.",
+      "severity": "high",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "X-Vector Pro 2026.1 spec Erik pasted 2026-12-23, audited/built same day",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "x-vector",
+        "pentest"
+      ],
+      "source": "~/workspace/your_files/x-vector-pro-audit-2026-12-23.md",
+      "id": "standard-mode-gating-and-dry-run-discipline-334bab",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Tests with every change",
+      "text": "Tests required: every fix ships with tests; run the full suite before calling it done, report the count.",
+      "severity": "medium",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Sentenial-X hardening loop pattern (suite 686/686, 2026-12-23)",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "quality",
+        "tests"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "standard-tests-with-every-change-f71e22",
+      "created": "2026-12-24"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Sentenial-X is the sole goal until 100% production and sellable",
+      "context": "Many open projects competing for attention; income is the driver.",
+      "decision": "Superseding focus (2026-12-17): Sentenial-X 24/7 until full production/sellable; other projects wait unless Erik redirects or a deadline/money/security item forces a ping.",
+      "consequences": "Explicit redirects still get built, then return to Sentenial-X.",
+      "date": "2026-12-24",
+      "supersedes": null,
+      "tags": [
+        "priority",
+        "sentenial-x"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "decision-sentenial-x-is-the-sole-goal-until-100-productio-2a346c",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Vendor-neutral project memory over Meko/Alfred",
+      "context": "ContextCon hackathon problem shape: agents start from zero, rules drift. Erik skipped the hackathon 2026-12-21, then asked for his own agent 2026-12-24.",
+      "decision": "Build vendor-neutral datapack + adapters; no Meko/Alfred dependency, no hackathon submission.",
+      "consequences": "Works with Claude Code, Cursor, Codex, Gemini from one source.",
+      "date": "2026-12-24",
+      "supersedes": null,
+      "tags": [
+        "agents",
+        "memory"
+      ],
+      "source": "Erik, 2026-12-24 chat",
+      "id": "decision-vendor-neutral-project-memory-over-meko-alfred-ed659e",
+      "created": "2026-12-24"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Empty search proves nothing",
+      "broke": "Bare Gmail CLI searches missed Erik's main mailbox; real UPS hire mail was withheld three times as 'fabricated' (2026-12-14).",
+      "fix": "Always pass explicit --account; re-search the explicit source before calling a record nonexistent.",
+      "guardrail": "Never call mail/a record nonexistent from a bare or empty result; say unverified until the explicit source is checked.",
+      "agent": "Flint",
+      "tags": [
+        "gmail",
+        "verification"
+      ],
+      "forbidden_patterns": [],
+      "source": "~/AGENTS.md lessons",
+      "id": "lesson-empty-search-proves-nothing-473d79",
+      "created": "2026-12-24"
+    },
+    {
+      "title": "Root .env in a public repo is a live credential leak",
+      "broke": "Palace of Quests backend/.env with verified live credentials in a public repo; Pi wallet seed compromised (2026-12-11). X-Vector-Pro root .env found 2026-12-23.",
+      "fix": "Rotate first, then purge/untrack; check every repo root for .env by name only, never read values.",
+      "guardrail": "Never commit .env; scan repos for .env presence before push.",
+      "agent": "Flint",
+      "tags": [
+        "security",
+        "secrets",
+        "git"
+      ],
+      "forbidden_patterns": [
+        "^\\.env$"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "lesson-root-env-in-a-public-repo-is-a-live-credential-l-6685cf",
+      "created": "2026-12-24"
+    }
+  ],
+  "conventions": [
+    {
+      "title": "Honest state labels",
+      "text": "Report state honestly: local / staged / launch-mode / live are different words; name the exact gate that remains.",
+      "scope": [
+        "**/*"
+      ],
+      "tags": [
+        "reporting"
+      ],
+      "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
+      "id": "convention-honest-state-labels-24ce46",
+      "created": "2026-12-24"
+    }
+  ]
+}
