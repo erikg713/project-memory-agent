@@ -1,0 +1,19 @@
+--- /home/hatch/workspace/sentenial-x-agent/sentenial/egress.py	2026-12-24 17:02:05.181702395 +0000
++++ work/sentenial/egress.py	2026-12-25 12:08:06.662031223 +0000
+@@ -95,6 +95,7 @@
+     ("access", "code"), ("pin", "code"), ("mfa", "code"),
+     ("2fa", "code"), ("sms", "code"), ("email", "code"),
+     ("authenticator", "code"), ("otp", "code"), ("totp", "code"),
++    ("invite", "code"), ("activation", "code"),
+ })
+ # The one credential triple: "one_time_code" needs all three tokens,
+ # so a bare "time_code" (a video timestamp kind) stays benign.
+@@ -110,7 +111,7 @@
+     "authtoken", "bearertoken", "sessiontoken", "refreshtoken",
+     "seedphrase", "recoveryphrase", "mnemonicphrase", "walletseed",
+     "passphrase", "verificationcode", "onetimecode",
+-    "recoverycode", "backupcode",
++    "recoverycode", "backupcode", "invitecode", "activationcode",
+ )
+ _PLURAL_TOKENS = {
+     "keys": "key", "tokens": "token", "phrases": "phrase",

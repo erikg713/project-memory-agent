@@ -1,0 +1,1027 @@
+$ pmemory generate --root /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project
+{
+  "claude": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/CLAUDE.md",
+  "cursor": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/.cursor/rules/project-memory.mdc",
+  "codex": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/AGENTS.md",
+  "gemini": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/GEMINI.md"
+}
+
+$ pmemory drift --root /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project
+{
+  "claude": {
+    "file": "CLAUDE.md",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "cursor": {
+    "file": ".cursor/rules/project-memory.mdc",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "codex": {
+    "file": "AGENTS.md",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "gemini": {
+    "file": "GEMINI.md",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "in_sync": true
+}
+
+$ pmemory capture decision Invite and activation codes are credentials --text Treat invite_code and activation_code as credentials: never log them, never let them leave the tenant boundary, egress must block those kinds. --agent claude-code --session demo-2026-12-25 --root /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project
+{
+  "captured": {
+    "title": "Invite and activation codes are credentials",
+    "context": "",
+    "decision": "Treat invite_code and activation_code as credentials: never log them, never let them leave the tenant boundary, egress must block those kinds.",
+    "consequences": "",
+    "date": "2026-12-25",
+    "supersedes": null,
+    "tags": [
+      "captured"
+    ],
+    "source": "captured 2026-12-25T12:08:05+00:00 by claude-code session demo-2026-12-25",
+    "id": "decision-invite-and-activation-codes-are-credentials-338cbf",
+    "created": "2026-12-25"
+  },
+  "provenance": "captured 2026-12-25T12:08:05+00:00 by claude-code session demo-2026-12-25",
+  "next": "run `pmemory sync` (or generate) so every agent's rules file inherits it",
+  "synced": {
+    "checked_at": "2026-12-25T12:08:05+00:00",
+    "drifted_agents": [
+      "claude",
+      "cursor",
+      "codex",
+      "gemini"
+    ],
+    "regenerated": [
+      "claude",
+      "codex",
+      "cursor",
+      "gemini"
+    ],
+    "in_sync": true,
+    "detail": {
+      "claude": {
+        "file": "CLAUDE.md",
+        "status": "in_sync",
+        "missing_ids": []
+      },
+      "cursor": {
+        "file": ".cursor/rules/project-memory.mdc",
+        "status": "in_sync",
+        "missing_ids": []
+      },
+      "codex": {
+        "file": "AGENTS.md",
+        "status": "in_sync",
+        "missing_ids": []
+      },
+      "gemini": {
+        "file": "GEMINI.md",
+        "status": "in_sync",
+        "missing_ids": []
+      },
+      "in_sync": true
+    }
+  }
+}
+
+$ pmemory generate --root /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project
+{
+  "claude": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/CLAUDE.md",
+  "cursor": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/.cursor/rules/project-memory.mdc",
+  "codex": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/AGENTS.md",
+  "gemini": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project/GEMINI.md"
+}
+
+$ pmemory drift --root /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/project
+{
+  "claude": {
+    "file": "CLAUDE.md",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "cursor": {
+    "file": ".cursor/rules/project-memory.mdc",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "codex": {
+    "file": "AGENTS.md",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "gemini": {
+    "file": "GEMINI.md",
+    "status": "in_sync",
+    "missing_ids": []
+  },
+  "in_sync": true
+}
+
+$ pmemory pack egress invite_code activation_code credentials --budget 1200
+{
+  "task": "egress invite_code activation_code credentials",
+  "token_budget": 1200,
+  "tokens_used": 447,
+  "baseline_tokens": 1580,
+  "tokens_saved": 1133,
+  "savings_pct": 71.7,
+  "token_estimate": "word/punct-aware estimate, not a vendor tokenizer",
+  "records_packed": 5,
+  "records_total": 17,
+  "gaps": [],
+  "pack": "[decision-invite-and-activation-codes-are-credentials-338cbf] (decision) Invite and activation codes are credentials\nTreat invite_code and activation_code as credentials: never log them, never let them leave the tenant boundary, egress must block those kinds.\n\n[standard-never-log-invite-or-activation-codes-005dfe] (standard) Never log invite or activation codes\nNever log invite_code or activation_code values; they are credentials.\n\n[standard-fail-closed-no-fallback-secrets-095d50] (standard) Fail closed, no fallback secrets\nSecurity code fails closed: missing operator key, webhook secret, or attestation means refuse (401/503), never allow. Unset env must never fall back to a known credential. 2026-12-25 audit found three hardcoded fallback secrets; unset env was a known credential, not fail-closed.\n\n[standard-no-secrets-in-repo-or-chat-rotate-on-exposure-58502b] (standard) No secrets in repo or chat; rotate on exposure\nSecrets never in chat, markdown, code, or committed env files. Check repo roots for .env presence by name only, never read values. A committed env file means rotate everything in it first. .env.development committed at Sentenial-X repo root (872 B, values unread), found 2026-12-25.\n\n[standard-separate-database-and-payment-account-per-produc-105abe] (standard) Separate database and payment account per product\nDistinct products stay distinct, including data and accounts: Sentenial-X has its own Atlas database/cluster/user and its own Stripe account. Key, webhook secret, and prices must all come from the Sentenial-X Stripe account, never Rat Trap's. Separate Atlas databases ordered 2026-12-20; Stripe account mismatch found in production state.",
+  "packed_ids": [
+    "decision-invite-and-activation-codes-are-credentials-338cbf",
+    "standard-never-log-invite-or-activation-codes-005dfe",
+    "standard-fail-closed-no-fallback-secrets-095d50",
+    "standard-no-secrets-in-repo-or-chat-rotate-on-exposure-58502b",
+    "standard-separate-database-and-payment-account-per-produc-105abe"
+  ]
+}
+
+$ pmemory review bad.py (exit 1)
+{
+  "files_reviewed": 1,
+  "violations": [
+    {
+      "rule_id": "standard-never-log-invite-or-activation-codes-005dfe",
+      "kind": "standard",
+      "severity": "critical",
+      "file": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/bad.py",
+      "line": 2,
+      "pattern": "(log|logger)\\w*(\\.\\w+)?\\([^)]*(invite_code|activation_code)",
+      "excerpt": "logger.info(invite_code)",
+      "rule": "Never log invite_code or activation_code values; they are credentials."
+    }
+  ],
+  "waived": [],
+  "clean": false,
+  "by_severity": {
+    "critical": 1,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  }
+}
+
+$ pmemory review /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/good.py
+{
+  "files_reviewed": 1,
+  "violations": [],
+  "waived": [],
+  "clean": true,
+  "by_severity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  }
+}
+
+$ pmemory feature create --path /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/feature.json --name Block invite/activation code egress --task Add invite_code and activation_code to sensitive egress kinds with tests
+{
+  "name": "Block invite/activation code egress",
+  "task": "Add invite_code and activation_code to sensitive egress kinds with tests",
+  "stage": "design",
+  "history": [
+    {
+      "stage": "design",
+      "at": "2026-12-25T12:08:06+00:00"
+    }
+  ],
+  "review": null,
+  "waivers": []
+}
+
+$ pmemory feature advance --path /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/feature.json --to code
+{
+  "name": "Block invite/activation code egress",
+  "task": "Add invite_code and activation_code to sensitive egress kinds with tests",
+  "stage": "code",
+  "history": [
+    {
+      "stage": "design",
+      "at": "2026-12-25T12:08:06+00:00"
+    },
+    {
+      "stage": "code",
+      "at": "2026-12-25T12:08:06+00:00"
+    }
+  ],
+  "review": null,
+  "waivers": []
+}
+
+$ python3 -m unittest test_invite_egress
+test_benign (test_invite_egress.T.test_benign) ... ok
+test_blocked (test_invite_egress.T.test_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+$ pmemory feature advance --path /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/feature.json --to review
+{
+  "name": "Block invite/activation code egress",
+  "task": "Add invite_code and activation_code to sensitive egress kinds with tests",
+  "stage": "review",
+  "history": [
+    {
+      "stage": "design",
+      "at": "2026-12-25T12:08:06+00:00"
+    },
+    {
+      "stage": "code",
+      "at": "2026-12-25T12:08:06+00:00"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-25T12:08:06+00:00"
+    }
+  ],
+  "review": null,
+  "waivers": []
+}
+
+$ pmemory review /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/sentenial/egress.py
+{
+  "files_reviewed": 1,
+  "violations": [],
+  "waived": [],
+  "clean": true,
+  "by_severity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  }
+}
+
+recorded review into feature: clean=True
+
+$ pmemory feature gate --path /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/feature.json
+{
+  "allowed": true,
+  "reason": "review clean"
+}
+
+$ pmemory feature advance --path /home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/feature.json --to merge
+{
+  "name": "Block invite/activation code egress",
+  "task": "Add invite_code and activation_code to sensitive egress kinds with tests",
+  "stage": "merge",
+  "history": [
+    {
+      "stage": "design",
+      "at": "2026-12-25T12:08:06+00:00"
+    },
+    {
+      "stage": "code",
+      "at": "2026-12-25T12:08:06+00:00"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-25T12:08:06+00:00"
+    },
+    {
+      "stage": "merge",
+      "at": "2026-12-25T12:08:07+00:00"
+    }
+  ],
+  "review": {
+    "clean": true,
+    "violations": [],
+    "at": "2026-12-25T12:08:07+00:00"
+  },
+  "waivers": []
+}
+
+$ pmemory eval
+{
+  "before_tfidf": {
+    "mode": "tfidf",
+    "queries": 17,
+    "answerable_queries": 16,
+    "recall_at_k": {
+      "recall@1": 0.375,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5
+    },
+    "precision@5": 0.1125,
+    "mrr": 0.4375,
+    "gap_queries": 1,
+    "gap_queries_correctly_flagged": 1,
+    "per_query": [
+      {
+        "query": "where do credentials belong",
+        "expect": [
+          "secrets"
+        ],
+        "top": [
+          "invite and activation codes are credentials",
+          "fail closed, no fallback secrets",
+          "real, launch-ready, honest state labels"
+        ],
+        "first_hit_rank": 2,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "belong"
+          }
+        ]
+      },
+      {
+        "query": "hardcoded api key in code",
+        "expect": [
+          "secrets"
+        ],
+        "top": [
+          "readme described an api that did not exist",
+          "fail closed, no fallback secrets",
+          "never log invite or activation codes"
+        ],
+        "first_hit_rank": 2,
+        "gaps": []
+      },
+      {
+        "query": "missing operator key refuse or allow",
+        "expect": [
+          "fail closed"
+        ],
+        "top": [
+          "fail closed, no fallback secrets",
+          "name the exact remaining gate",
+          "empty search proves nothing"
+        ],
+        "first_hit_rank": 1,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "allow"
+          }
+        ]
+      },
+      {
+        "query": "mock auth placeholder simulation shipped",
+        "expect": [
+          "real, not simulated"
+        ],
+        "top": [
+          "real, launch-ready, honest state labels",
+          "auth on every route, constant-time compare",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "shipped"
+          }
+        ]
+      },
+      {
+        "query": "name for a new pi app",
+        "expect": [
+          "pi naming"
+        ],
+        "top": [
+          "name the exact remaining gate",
+          "no secrets in repo or chat; rotate on exposure",
+          "real, launch-ready, honest state labels"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "new"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "app"
+          }
+        ]
+      },
+      {
+        "query": "fold pi apps into the ai platform",
+        "expect": [
+          "pi apps separate"
+        ],
+        "top": [
+          "authorized-target scan boundary"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "fold"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "apps"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "platform"
+          },
+          {
+            "type": "only_low_confidence_matches",
+            "query": "fold pi apps into the ai platform"
+          }
+        ]
+      },
+      {
+        "query": "separate database per product accounts",
+        "expect": [
+          "separate products"
+        ],
+        "top": [
+          "separate database and payment account per product",
+          "defensive-only product boundary",
+          "pricing: free / home $29.95 (<=10 endpoints) / business $6.99 per endpoint (min 10) / enterprise custom"
+        ],
+        "first_hit_rank": null,
+        "gaps": []
+      },
+      {
+        "query": "dry run zero network traffic passive mode",
+        "expect": [
+          "mode gating"
+        ],
+        "top": [
+          "tests with every change, report the count",
+          "readme described an api that did not exist"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "dry"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "zero"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "network"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "traffic"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "passive"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "mode"
+          },
+          {
+            "type": "only_low_confidence_matches",
+            "query": "dry run zero network traffic passive mode"
+          }
+        ]
+      },
+      {
+        "query": "run full test suite before done",
+        "expect": [
+          "tests with every change"
+        ],
+        "top": [
+          "tests with every change, report the count",
+          "readme described an api that did not exist",
+          "name the exact remaining gate"
+        ],
+        "first_hit_rank": 1,
+        "gaps": []
+      },
+      {
+        "query": "which project is the priority focus",
+        "expect": [
+          "sole goal"
+        ],
+        "top": [
+          "sentenial-x is the sole goal until 100% production and sellable"
+        ],
+        "first_hit_rank": 1,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "which"
+          }
+        ]
+      },
+      {
+        "query": "vendor neutral memory no lock in",
+        "expect": [
+          "vendor-neutral"
+        ],
+        "top": [],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "vendor"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "neutral"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "memory"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "lock"
+          },
+          {
+            "type": "empty_result",
+            "query": "vendor neutral memory no lock in",
+            "note": "no record covers this; consider recording a standard/decision/lesson"
+          }
+        ]
+      },
+      {
+        "query": "empty search result mailbox missing",
+        "expect": [
+          "empty search"
+        ],
+        "top": [
+          "empty search proves nothing",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": 1,
+        "gaps": []
+      },
+      {
+        "query": "env file committed public repo leak",
+        "expect": [
+          "root .env"
+        ],
+        "top": [
+          "no secrets in repo or chat; rotate on exposure",
+          "github file reads can be stale without a ref",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "public"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "leak"
+          }
+        ]
+      },
+      {
+        "query": "report local staged live honestly gate",
+        "expect": [
+          "honest state"
+        ],
+        "top": [
+          "real, launch-ready, honest state labels",
+          "name the exact remaining gate",
+          "premium enforcement is dry-run until gated infrastructure exists"
+        ],
+        "first_hit_rank": 1,
+        "gaps": []
+      },
+      {
+        "query": "credentails hardcodde",
+        "expect": [
+          "credential leak"
+        ],
+        "top": [],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "credentails"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "hardcodde"
+          },
+          {
+            "type": "empty_result",
+            "query": "credentails hardcodde",
+            "note": "no record covers this; consider recording a standard/decision/lesson"
+          }
+        ]
+      },
+      {
+        "query": "authentcation operator refuse",
+        "expect": [
+          "fail closed"
+        ],
+        "top": [
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": 1,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "authentcation"
+          }
+        ]
+      },
+      {
+        "query": "kubernetes helm chart deployment",
+        "expect": [],
+        "top": [],
+        "gap_reported": true,
+        "ok": true
+      }
+    ],
+    "note": "labeled paraphrase set; small-n, directional not a benchmark claim"
+  },
+  "after_hybrid": {
+    "mode": "hybrid",
+    "queries": 17,
+    "answerable_queries": 16,
+    "recall_at_k": {
+      "recall@1": 0.375,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5
+    },
+    "precision@5": 0.1125,
+    "mrr": 0.4375,
+    "gap_queries": 1,
+    "gap_queries_correctly_flagged": 1,
+    "per_query": [
+      {
+        "query": "where do credentials belong",
+        "expect": [
+          "secrets"
+        ],
+        "top": [
+          "invite and activation codes are credentials",
+          "fail closed, no fallback secrets",
+          "real, launch-ready, honest state labels"
+        ],
+        "first_hit_rank": 2,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "belong"
+          }
+        ]
+      },
+      {
+        "query": "hardcoded api key in code",
+        "expect": [
+          "secrets"
+        ],
+        "top": [
+          "readme described an api that did not exist",
+          "fail closed, no fallback secrets",
+          "never log invite or activation codes"
+        ],
+        "first_hit_rank": 2,
+        "gaps": []
+      },
+      {
+        "query": "missing operator key refuse or allow",
+        "expect": [
+          "fail closed"
+        ],
+        "top": [
+          "fail closed, no fallback secrets",
+          "name the exact remaining gate",
+          "empty search proves nothing"
+        ],
+        "first_hit_rank": 1,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "allow"
+          }
+        ]
+      },
+      {
+        "query": "mock auth placeholder simulation shipped",
+        "expect": [
+          "real, not simulated"
+        ],
+        "top": [
+          "real, launch-ready, honest state labels",
+          "auth on every route, constant-time compare",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "shipped"
+          }
+        ]
+      },
+      {
+        "query": "name for a new pi app",
+        "expect": [
+          "pi naming"
+        ],
+        "top": [
+          "name the exact remaining gate",
+          "no secrets in repo or chat; rotate on exposure",
+          "real, launch-ready, honest state labels"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "new"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "app"
+          }
+        ]
+      },
+      {
+        "query": "fold pi apps into the ai platform",
+        "expect": [
+          "pi apps separate"
+        ],
+        "top": [
+          "authorized-target scan boundary"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "fold"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "apps"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "platform"
+          }
+        ]
+      },
+      {
+        "query": "separate database per product accounts",
+        "expect": [
+          "separate products"
+        ],
+        "top": [
+          "separate database and payment account per product",
+          "pricing: free / home $29.95 (<=10 endpoints) / business $6.99 per endpoint (min 10) / enterprise custom",
+          "defensive-only product boundary"
+        ],
+        "first_hit_rank": null,
+        "gaps": []
+      },
+      {
+        "query": "dry run zero network traffic passive mode",
+        "expect": [
+          "mode gating"
+        ],
+        "top": [
+          "tests with every change, report the count",
+          "readme described an api that did not exist"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "dry"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "zero"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "network"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "traffic"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "passive"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "mode"
+          }
+        ]
+      },
+      {
+        "query": "run full test suite before done",
+        "expect": [
+          "tests with every change"
+        ],
+        "top": [
+          "tests with every change, report the count",
+          "readme described an api that did not exist",
+          "name the exact remaining gate"
+        ],
+        "first_hit_rank": 1,
+        "gaps": []
+      },
+      {
+        "query": "which project is the priority focus",
+        "expect": [
+          "sole goal"
+        ],
+        "top": [
+          "sentenial-x is the sole goal until 100% production and sellable"
+        ],
+        "first_hit_rank": 1,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "which"
+          }
+        ]
+      },
+      {
+        "query": "vendor neutral memory no lock in",
+        "expect": [
+          "vendor-neutral"
+        ],
+        "top": [],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "vendor"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "neutral"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "memory"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "lock"
+          },
+          {
+            "type": "empty_result",
+            "query": "vendor neutral memory no lock in",
+            "note": "no record covers this; consider recording a standard/decision/lesson"
+          }
+        ]
+      },
+      {
+        "query": "empty search result mailbox missing",
+        "expect": [
+          "empty search"
+        ],
+        "top": [
+          "empty search proves nothing",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": 1,
+        "gaps": []
+      },
+      {
+        "query": "env file committed public repo leak",
+        "expect": [
+          "root .env"
+        ],
+        "top": [
+          "no secrets in repo or chat; rotate on exposure",
+          "github file reads can be stale without a ref",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "public"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "leak"
+          }
+        ]
+      },
+      {
+        "query": "report local staged live honestly gate",
+        "expect": [
+          "honest state"
+        ],
+        "top": [
+          "real, launch-ready, honest state labels",
+          "name the exact remaining gate",
+          "premium enforcement is dry-run until gated infrastructure exists"
+        ],
+        "first_hit_rank": 1,
+        "gaps": []
+      },
+      {
+        "query": "credentails hardcodde",
+        "expect": [
+          "credential leak"
+        ],
+        "top": [
+          "invite and activation codes are credentials",
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": null,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "credentails"
+          },
+          {
+            "type": "no_record_for_term",
+            "term": "hardcodde"
+          }
+        ]
+      },
+      {
+        "query": "authentcation operator refuse",
+        "expect": [
+          "fail closed"
+        ],
+        "top": [
+          "fail closed, no fallback secrets"
+        ],
+        "first_hit_rank": 1,
+        "gaps": [
+          {
+            "type": "no_record_for_term",
+            "term": "authentcation"
+          }
+        ]
+      },
+      {
+        "query": "kubernetes helm chart deployment",
+        "expect": [],
+        "top": [],
+        "gap_reported": true,
+        "ok": true
+      }
+    ],
+    "note": "labeled paraphrase set; small-n, directional not a benchmark claim"
+  },
+  "recall_delta": {
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0
+  },
+  "mrr_delta": 0.0
+}
+
+$ pmemory cost egress invite_code credentials auth route constant time
+{
+  "tasks": [
+    {
+      "task": "egress invite_code credentials",
+      "naive_tokens": 1580,
+      "packed_tokens": 447,
+      "tokens_saved": 1133,
+      "savings_pct": 71.7,
+      "gaps": []
+    },
+    {
+      "task": "auth route constant time",
+      "naive_tokens": 1580,
+      "packed_tokens": 492,
+      "tokens_saved": 1088,
+      "savings_pct": 68.9,
+      "gaps": [
+        {
+          "type": "no_record_for_term",
+          "term": "constant"
+        }
+      ]
+    }
+  ],
+  "token_budget": 800,
+  "naive_total_tokens": 3160,
+  "packed_total_tokens": 939,
+  "tokens_saved": 2221,
+  "savings_pct": 70.3,
+  "token_estimate": "word/punct-aware estimate, not a vendor tokenizer",
+  "external_services": [],
+  "stack": "one JSON datapack + stdlib Python; no DB/vector store/RAG service"
+}
