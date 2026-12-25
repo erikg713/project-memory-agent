@@ -43,14 +43,14 @@ $ pmemory capture decision Invite and activation codes are credentials --text Tr
     "tags": [
       "captured"
     ],
-    "source": "captured 2026-12-25T12:08:05+00:00 by claude-code session demo-2026-12-25",
-    "id": "decision-invite-and-activation-codes-are-credentials-338cbf",
+    "source": "captured 2026-12-25T12:48:28+00:00 by claude-code session demo-2026-12-25",
+    "id": "decision-invite-and-activation-codes-are-credentials-afd205",
     "created": "2026-12-25"
   },
-  "provenance": "captured 2026-12-25T12:08:05+00:00 by claude-code session demo-2026-12-25",
+  "provenance": "captured 2026-12-25T12:48:28+00:00 by claude-code session demo-2026-12-25",
   "next": "run `pmemory sync` (or generate) so every agent's rules file inherits it",
   "synced": {
-    "checked_at": "2026-12-25T12:08:05+00:00",
+    "checked_at": "2026-12-25T12:48:28+00:00",
     "drifted_agents": [
       "claude",
       "cursor",
@@ -127,21 +127,22 @@ $ pmemory pack egress invite_code activation_code credentials --budget 1200
 {
   "task": "egress invite_code activation_code credentials",
   "token_budget": 1200,
-  "tokens_used": 447,
-  "baseline_tokens": 1580,
-  "tokens_saved": 1133,
-  "savings_pct": 71.7,
+  "tokens_used": 528,
+  "baseline_tokens": 1470,
+  "tokens_saved": 942,
+  "savings_pct": 64.1,
   "token_estimate": "word/punct-aware estimate, not a vendor tokenizer",
-  "records_packed": 5,
+  "records_packed": 6,
   "records_total": 17,
   "gaps": [],
-  "pack": "[decision-invite-and-activation-codes-are-credentials-338cbf] (decision) Invite and activation codes are credentials\nTreat invite_code and activation_code as credentials: never log them, never let them leave the tenant boundary, egress must block those kinds.\n\n[standard-never-log-invite-or-activation-codes-005dfe] (standard) Never log invite or activation codes\nNever log invite_code or activation_code values; they are credentials.\n\n[standard-fail-closed-no-fallback-secrets-095d50] (standard) Fail closed, no fallback secrets\nSecurity code fails closed: missing operator key, webhook secret, or attestation means refuse (401/503), never allow. Unset env must never fall back to a known credential. 2026-12-25 audit found three hardcoded fallback secrets; unset env was a known credential, not fail-closed.\n\n[standard-no-secrets-in-repo-or-chat-rotate-on-exposure-58502b] (standard) No secrets in repo or chat; rotate on exposure\nSecrets never in chat, markdown, code, or committed env files. Check repo roots for .env presence by name only, never read values. A committed env file means rotate everything in it first. .env.development committed at Sentenial-X repo root (872 B, values unread), found 2026-12-25.\n\n[standard-separate-database-and-payment-account-per-produc-105abe] (standard) Separate database and payment account per product\nDistinct products stay distinct, including data and accounts: Sentenial-X has its own Atlas database/cluster/user and its own Stripe account. Key, webhook secret, and prices must all come from the Sentenial-X Stripe account, never Rat Trap's. Separate Atlas databases ordered 2026-12-20; Stripe account mismatch found in production state.",
+  "pack": "[decision-invite-and-activation-codes-are-credentials-afd205] (decision) Invite and activation codes are credentials\nTreat invite_code and activation_code as credentials: never log them, never let them leave the tenant boundary, egress must block those kinds.\n\n[standard-never-log-invite-or-activation-codes-8152b5] (standard) Never log invite or activation codes\nNever log invite_code or activation_code values; they are credentials.\n\n[standard-fail-closed-no-fallback-secrets-f974c6] (standard) Fail closed, no fallback secrets\nSecurity code fails closed: missing operator key, webhook secret, or attestation means refuse (401/503), never allow. Unset env must never fall back to a known credential. A security audit found hardcoded fallback secrets; unset env was a known credential, not fail-closed.\n\n[standard-no-secrets-in-repo-or-chat-rotate-on-exposure-06d8c0] (standard) No secrets in repo or chat; rotate on exposure\nSecrets never in chat, markdown, code, or committed env files. Check repo roots for .env presence by name only, never read values. A committed env file means rotate everything in it first. A committed env file was found at a repo root (values unread) during audit.\n\n[decision-pricing-tiered-plans-approved-checkout-gated-on--9ef27f] (decision) Pricing: tiered plans approved; checkout gated on payment setup\nTiered pricing is owner-approved. Checkout stays off until the payment-provider credentials for this product's own account are set in production by the owner (paste-only, never chat), then redeploy/verify/test.\n\n[standard-separate-database-and-payment-account-per-produc-1ebae3] (standard) Separate database and payment account per product\nDistinct products stay distinct, including data and accounts: each product has its own database/cluster/user and its own payment account. API key, webhook secret, and prices must all come from the same product's payment account, never another product's. Separate databases ordered by the owner; a payment account mismatch was found in production state.",
   "packed_ids": [
-    "decision-invite-and-activation-codes-are-credentials-338cbf",
-    "standard-never-log-invite-or-activation-codes-005dfe",
-    "standard-fail-closed-no-fallback-secrets-095d50",
-    "standard-no-secrets-in-repo-or-chat-rotate-on-exposure-58502b",
-    "standard-separate-database-and-payment-account-per-produc-105abe"
+    "decision-invite-and-activation-codes-are-credentials-afd205",
+    "standard-never-log-invite-or-activation-codes-8152b5",
+    "standard-fail-closed-no-fallback-secrets-f974c6",
+    "standard-no-secrets-in-repo-or-chat-rotate-on-exposure-06d8c0",
+    "decision-pricing-tiered-plans-approved-checkout-gated-on--9ef27f",
+    "standard-separate-database-and-payment-account-per-produc-1ebae3"
   ]
 }
 
@@ -150,7 +151,7 @@ $ pmemory review bad.py (exit 1)
   "files_reviewed": 1,
   "violations": [
     {
-      "rule_id": "standard-never-log-invite-or-activation-codes-005dfe",
+      "rule_id": "standard-never-log-invite-or-activation-codes-8152b5",
       "kind": "standard",
       "severity": "critical",
       "file": "/home/hatch/workspace/project-memory-agent/examples/lifecycle-demo/work/bad.py",
@@ -194,7 +195,7 @@ $ pmemory feature create --path /home/hatch/workspace/project-memory-agent/examp
   "history": [
     {
       "stage": "design",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     }
   ],
   "review": null,
@@ -209,11 +210,11 @@ $ pmemory feature advance --path /home/hatch/workspace/project-memory-agent/exam
   "history": [
     {
       "stage": "design",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     },
     {
       "stage": "code",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     }
   ],
   "review": null,
@@ -237,15 +238,15 @@ $ pmemory feature advance --path /home/hatch/workspace/project-memory-agent/exam
   "history": [
     {
       "stage": "design",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     },
     {
       "stage": "code",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     },
     {
       "stage": "review",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:30+00:00"
     }
   ],
   "review": null,
@@ -283,25 +284,25 @@ $ pmemory feature advance --path /home/hatch/workspace/project-memory-agent/exam
   "history": [
     {
       "stage": "design",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     },
     {
       "stage": "code",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:29+00:00"
     },
     {
       "stage": "review",
-      "at": "2026-12-25T12:08:06+00:00"
+      "at": "2026-12-25T12:48:30+00:00"
     },
     {
       "stage": "merge",
-      "at": "2026-12-25T12:08:07+00:00"
+      "at": "2026-12-25T12:48:31+00:00"
     }
   ],
   "review": {
     "clean": true,
     "violations": [],
-    "at": "2026-12-25T12:08:07+00:00"
+    "at": "2026-12-25T12:48:30+00:00"
   },
   "waivers": []
 }
@@ -448,7 +449,7 @@ $ pmemory eval
         "top": [
           "separate database and payment account per product",
           "defensive-only product boundary",
-          "pricing: free / home $29.95 (<=10 endpoints) / business $6.99 per endpoint (min 10) / enterprise custom"
+          "sentenial-x is the sole goal until 100% production and sellable"
         ],
         "first_hit_rank": null,
         "gaps": []
@@ -460,7 +461,8 @@ $ pmemory eval
         ],
         "top": [
           "tests with every change, report the count",
-          "readme described an api that did not exist"
+          "authorized-target scan boundary",
+          "premium enforcement is dry-run until gated infrastructure exists"
         ],
         "first_hit_rank": null,
         "gaps": [
@@ -471,10 +473,6 @@ $ pmemory eval
           {
             "type": "no_record_for_term",
             "term": "zero"
-          },
-          {
-            "type": "no_record_for_term",
-            "term": "network"
           },
           {
             "type": "no_record_for_term",
@@ -580,10 +578,6 @@ $ pmemory eval
         "gaps": [
           {
             "type": "no_record_for_term",
-            "term": "public"
-          },
-          {
-            "type": "no_record_for_term",
             "term": "leak"
           }
         ]
@@ -655,13 +649,13 @@ $ pmemory eval
     "queries": 17,
     "answerable_queries": 16,
     "recall_at_k": {
-      "recall@1": 0.375,
+      "recall@1": 0.4375,
       "recall@3": 0.5,
       "recall@5": 0.5,
       "recall@10": 0.5
     },
     "precision@5": 0.1125,
-    "mrr": 0.4375,
+    "mrr": 0.4688,
     "gap_queries": 1,
     "gap_queries_correctly_flagged": 1,
     "per_query": [
@@ -689,11 +683,11 @@ $ pmemory eval
           "secrets"
         ],
         "top": [
-          "readme described an api that did not exist",
           "fail closed, no fallback secrets",
+          "readme described an api that did not exist",
           "never log invite or activation codes"
         ],
-        "first_hit_rank": 2,
+        "first_hit_rank": 1,
         "gaps": []
       },
       {
@@ -703,8 +697,8 @@ $ pmemory eval
         ],
         "top": [
           "fail closed, no fallback secrets",
-          "name the exact remaining gate",
-          "empty search proves nothing"
+          "empty search proves nothing",
+          "name the exact remaining gate"
         ],
         "first_hit_rank": 1,
         "gaps": [
@@ -785,8 +779,8 @@ $ pmemory eval
         ],
         "top": [
           "separate database and payment account per product",
-          "pricing: free / home $29.95 (<=10 endpoints) / business $6.99 per endpoint (min 10) / enterprise custom",
-          "defensive-only product boundary"
+          "defensive-only product boundary",
+          "pricing: tiered plans approved; checkout gated on payment setup"
         ],
         "first_hit_rank": null,
         "gaps": []
@@ -798,7 +792,8 @@ $ pmemory eval
         ],
         "top": [
           "tests with every change, report the count",
-          "readme described an api that did not exist"
+          "authorized-target scan boundary",
+          "premium enforcement is dry-run until gated infrastructure exists"
         ],
         "first_hit_rank": null,
         "gaps": [
@@ -809,10 +804,6 @@ $ pmemory eval
           {
             "type": "no_record_for_term",
             "term": "zero"
-          },
-          {
-            "type": "no_record_for_term",
-            "term": "network"
           },
           {
             "type": "no_record_for_term",
@@ -914,10 +905,6 @@ $ pmemory eval
         "gaps": [
           {
             "type": "no_record_for_term",
-            "term": "public"
-          },
-          {
-            "type": "no_record_for_term",
             "term": "leak"
           }
         ]
@@ -941,8 +928,9 @@ $ pmemory eval
           "credential leak"
         ],
         "top": [
+          "fail closed, no fallback secrets",
           "invite and activation codes are credentials",
-          "fail closed, no fallback secrets"
+          "pricing: tiered plans approved; checkout gated on payment setup"
         ],
         "first_hit_rank": null,
         "gaps": [
@@ -983,12 +971,12 @@ $ pmemory eval
     "note": "labeled paraphrase set; small-n, directional not a benchmark claim"
   },
   "recall_delta": {
-    "recall@1": 0.0,
+    "recall@1": 0.0625,
     "recall@3": 0.0,
     "recall@5": 0.0,
     "recall@10": 0.0
   },
-  "mrr_delta": 0.0
+  "mrr_delta": 0.0313
 }
 
 $ pmemory cost egress invite_code credentials auth route constant time
@@ -996,31 +984,35 @@ $ pmemory cost egress invite_code credentials auth route constant time
   "tasks": [
     {
       "task": "egress invite_code credentials",
-      "naive_tokens": 1580,
-      "packed_tokens": 447,
-      "tokens_saved": 1133,
-      "savings_pct": 71.7,
+      "naive_tokens": 1470,
+      "packed_tokens": 528,
+      "tokens_saved": 942,
+      "savings_pct": 64.1,
       "gaps": []
     },
     {
       "task": "auth route constant time",
-      "naive_tokens": 1580,
-      "packed_tokens": 492,
-      "tokens_saved": 1088,
-      "savings_pct": 68.9,
+      "naive_tokens": 1470,
+      "packed_tokens": 394,
+      "tokens_saved": 1076,
+      "savings_pct": 73.2,
       "gaps": [
         {
           "type": "no_record_for_term",
           "term": "constant"
+        },
+        {
+          "type": "no_record_for_term",
+          "term": "time"
         }
       ]
     }
   ],
   "token_budget": 800,
-  "naive_total_tokens": 3160,
-  "packed_total_tokens": 939,
-  "tokens_saved": 2221,
-  "savings_pct": 70.3,
+  "naive_total_tokens": 2940,
+  "packed_total_tokens": 922,
+  "tokens_saved": 2018,
+  "savings_pct": 68.6,
   "token_estimate": "word/punct-aware estimate, not a vendor tokenizer",
   "external_services": [],
   "stack": "one JSON datapack + stdlib Python; no DB/vector store/RAG service"

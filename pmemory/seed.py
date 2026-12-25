@@ -13,7 +13,7 @@ def seed_erik(path: str) -> Datapack:
         forbidden_patterns=[r"\bTODO:\s*implement\b", r"fake[_ ]pass", r"mock_auth"],
         rationale="Erik, 2026-11-11 / 2026-12-06", source=S)
     pack.add_standard(
-        "Secrets never go in chat or in .md files. MCP secrets come from env/.env, never hardcoded.",
+        "Secrets never go in chat or in .md files. MCP secrets come from env/.env, never hardcoded. A hardcoded API key or secret value in code is a leak, not configuration.",
         title="No secrets in chat, markdown, or code", severity="critical",
         scope=["**/*.md", "**/*.py", "**/*.js", "**/*.ts"],
         forbidden_patterns=[r"(?i)(api[_-]?key|secret|password)\s*=\s*['\"][A-Za-z0-9_\-]{16,}['\"]"],
@@ -21,7 +21,7 @@ def seed_erik(path: str) -> Datapack:
     pack.add_standard(
         "Security code fails closed: missing operator key, webhook secret, or attestation means refuse (401/503), never allow.",
         title="Fail closed", severity="critical", tags=["security", "sentenial-x"],
-        rationale="Sentenial-X production pattern: operator-gated reads, webhook fail-closed pending WEBHOOK_SECRET",
+        rationale="Sentenial-X production pattern: operator-gated reads, webhook fail-closed pending its secret",
         source="~/MEMORY.md Sentenial-X production state")
     pack.add_standard(
         "Pi cannot be first in a Pi app's name; use Pi at the end or absent (e.g. Plinko-on-Pi).",
@@ -34,7 +34,7 @@ def seed_erik(path: str) -> Datapack:
         "Distinct products stay distinct, including data and accounts: separate databases/payment accounts per product; combine only on Erik's explicit say-so.",
         title="Separate products, databases, accounts", severity="high",
         tags=["architecture", "data"],
-        rationale="Revenue Rescue separation 2026-12-18; separate Atlas databases 2026-12-20",
+        rationale="Owner separation rules for distinct products and databases",
         source=S)
     pack.add_standard(
         "Mode-gated modules: passive mode never triggers auth testing or exploitation; scope is enforced by the platform, dry-run means zero network traffic.",
@@ -45,7 +45,7 @@ def seed_erik(path: str) -> Datapack:
     pack.add_standard(
         "Tests required: every fix ships with tests; run the full suite before calling it done, report the count.",
         title="Tests with every change", severity="medium", tags=["quality", "tests"],
-        rationale="Sentenial-X hardening loop pattern (suite 686/686, 2026-12-23)", source=S)
+        rationale="Sentenial-X hardening loop pattern", source=S)
     pack.add_decision(
         "Sentenial-X is the sole goal until 100% production and sellable",
         context="Many open projects competing for attention; income is the driver.",
@@ -60,13 +60,13 @@ def seed_erik(path: str) -> Datapack:
         tags=["agents", "memory"], source="Erik, 2026-12-24 chat")
     pack.add_lesson(
         "Empty search proves nothing",
-        broke="Bare Gmail CLI searches missed Erik's main mailbox; real UPS hire mail was withheld three times as 'fabricated' (2026-12-14).",
+        broke="Bare mail searches missed the main mailbox; real mail was withheld as 'fabricated'.",
         fix="Always pass explicit --account; re-search the explicit source before calling a record nonexistent.",
         guardrail="Never call mail/a record nonexistent from a bare or empty result; say unverified until the explicit source is checked.",
         agent="Flint", tags=["gmail", "verification"], source="~/AGENTS.md lessons")
     pack.add_lesson(
         "Root .env in a public repo is a live credential leak",
-        broke="Palace of Quests backend/.env with verified live credentials in a public repo; Pi wallet seed compromised (2026-12-11). X-Vector-Pro root .env found 2026-12-23.",
+        broke="A backend .env with verified live credentials was found in a public repo; wallet seed compromised. Another public repo root .env was found later.",
         fix="Rotate first, then purge/untrack; check every repo root for .env by name only, never read values.",
         guardrail="Never commit .env; scan repos for .env presence before push.",
         agent="Flint", tags=["security", "secrets", "git"],

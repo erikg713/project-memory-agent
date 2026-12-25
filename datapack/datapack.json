@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "Erik projects (Sentenial-X et al.)",
-  "version": 15,
-  "created": "2026-12-24",
+  "version": 14,
+  "created": "2026-12-25",
   "standards": [
     {
       "title": "Real, not simulated",
@@ -23,12 +23,12 @@
         "launch"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "standard-real-not-simulated-d3bbe8",
-      "created": "2026-12-24"
+      "id": "standard-real-not-simulated-91115a",
+      "created": "2026-12-25"
     },
     {
       "title": "No secrets in chat, markdown, or code",
-      "text": "Secrets never go in chat or in .md files. MCP secrets come from env/.env, never hardcoded.",
+      "text": "Secrets never go in chat or in .md files. MCP secrets come from env/.env, never hardcoded. A hardcoded API key or secret value in code is a leak, not configuration.",
       "severity": "critical",
       "scope": [
         "**/*.md",
@@ -46,8 +46,8 @@
         "secrets"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "standard-no-secrets-in-chat-markdown-or-code-43c8ec",
-      "created": "2026-12-24"
+      "id": "standard-no-secrets-in-chat-markdown-or-code-f3b9b9",
+      "created": "2026-12-25"
     },
     {
       "title": "Fail closed",
@@ -56,7 +56,7 @@
       "scope": [
         "**/*"
       ],
-      "rationale": "Sentenial-X production pattern: operator-gated reads, webhook fail-closed pending WEBHOOK_SECRET",
+      "rationale": "Sentenial-X production pattern: operator-gated reads, webhook fail-closed pending its secret",
       "forbidden_patterns": [],
       "required_patterns": [],
       "tags": [
@@ -64,8 +64,8 @@
         "sentenial-x"
       ],
       "source": "~/MEMORY.md Sentenial-X production state",
-      "id": "standard-fail-closed-5d5b70",
-      "created": "2026-12-24"
+      "id": "standard-fail-closed-3d0f88",
+      "created": "2026-12-25"
     },
     {
       "title": "Pi naming rule",
@@ -82,8 +82,8 @@
         "naming"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "standard-pi-naming-rule-1bc02d",
-      "created": "2026-12-24"
+      "id": "standard-pi-naming-rule-76efc6",
+      "created": "2026-12-25"
     },
     {
       "title": "Pi apps separate",
@@ -100,8 +100,8 @@
         "architecture"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "standard-pi-apps-separate-63d8eb",
-      "created": "2026-12-24"
+      "id": "standard-pi-apps-separate-3c1b7b",
+      "created": "2026-12-25"
     },
     {
       "title": "Separate products, databases, accounts",
@@ -110,7 +110,7 @@
       "scope": [
         "**/*"
       ],
-      "rationale": "Revenue Rescue separation 2026-12-18; separate Atlas databases 2026-12-20",
+      "rationale": "Owner separation rules for distinct products and databases",
       "forbidden_patterns": [],
       "required_patterns": [],
       "tags": [
@@ -118,8 +118,8 @@
         "data"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "standard-separate-products-databases-accounts-4ca4da",
-      "created": "2026-12-24"
+      "id": "standard-separate-products-databases-accounts-658418",
+      "created": "2026-12-25"
     },
     {
       "title": "Mode gating and dry-run discipline",
@@ -137,8 +137,8 @@
         "pentest"
       ],
       "source": "~/workspace/your_files/x-vector-pro-audit-2026-12-23.md",
-      "id": "standard-mode-gating-and-dry-run-discipline-334bab",
-      "created": "2026-12-24"
+      "id": "standard-mode-gating-and-dry-run-discipline-59a2b9",
+      "created": "2026-12-25"
     },
     {
       "title": "Tests with every change",
@@ -147,7 +147,7 @@
       "scope": [
         "**/*"
       ],
-      "rationale": "Sentenial-X hardening loop pattern (suite 686/686, 2026-12-23)",
+      "rationale": "Sentenial-X hardening loop pattern",
       "forbidden_patterns": [],
       "required_patterns": [],
       "tags": [
@@ -155,8 +155,8 @@
         "tests"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "standard-tests-with-every-change-f71e22",
-      "created": "2026-12-24"
+      "id": "standard-tests-with-every-change-4a0f08",
+      "created": "2026-12-25"
     }
   ],
   "decisions": [
@@ -165,36 +165,36 @@
       "context": "Many open projects competing for attention; income is the driver.",
       "decision": "Superseding focus (2026-12-17): Sentenial-X 24/7 until full production/sellable; other projects wait unless Erik redirects or a deadline/money/security item forces a ping.",
       "consequences": "Explicit redirects still get built, then return to Sentenial-X.",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "supersedes": null,
       "tags": [
         "priority",
         "sentenial-x"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "decision-sentenial-x-is-the-sole-goal-until-100-productio-2a346c",
-      "created": "2026-12-24"
+      "id": "decision-sentenial-x-is-the-sole-goal-until-100-productio-3ef102",
+      "created": "2026-12-25"
     },
     {
       "title": "Vendor-neutral project memory over Meko/Alfred",
       "context": "ContextCon hackathon problem shape: agents start from zero, rules drift. Erik skipped the hackathon 2026-12-21, then asked for his own agent 2026-12-24.",
       "decision": "Build vendor-neutral datapack + adapters; no Meko/Alfred dependency, no hackathon submission.",
       "consequences": "Works with Claude Code, Cursor, Codex, Gemini from one source.",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "supersedes": null,
       "tags": [
         "agents",
         "memory"
       ],
       "source": "Erik, 2026-12-24 chat",
-      "id": "decision-vendor-neutral-project-memory-over-meko-alfred-ed659e",
-      "created": "2026-12-24"
+      "id": "decision-vendor-neutral-project-memory-over-meko-alfred-a9b32c",
+      "created": "2026-12-25"
     }
   ],
   "lessons": [
     {
       "title": "Empty search proves nothing",
-      "broke": "Bare Gmail CLI searches missed Erik's main mailbox; real UPS hire mail was withheld three times as 'fabricated' (2026-12-14).",
+      "broke": "Bare mail searches missed the main mailbox; real mail was withheld as 'fabricated'.",
       "fix": "Always pass explicit --account; re-search the explicit source before calling a record nonexistent.",
       "guardrail": "Never call mail/a record nonexistent from a bare or empty result; say unverified until the explicit source is checked.",
       "agent": "Flint",
@@ -202,14 +202,15 @@
         "gmail",
         "verification"
       ],
+      "severity": "high",
       "forbidden_patterns": [],
       "source": "~/AGENTS.md lessons",
-      "id": "lesson-empty-search-proves-nothing-473d79",
-      "created": "2026-12-24"
+      "id": "lesson-empty-search-proves-nothing-ef4204",
+      "created": "2026-12-25"
     },
     {
       "title": "Root .env in a public repo is a live credential leak",
-      "broke": "Palace of Quests backend/.env with verified live credentials in a public repo; Pi wallet seed compromised (2026-12-11). X-Vector-Pro root .env found 2026-12-23.",
+      "broke": "A backend .env with verified live credentials was found in a public repo; wallet seed compromised. Another public repo root .env was found later.",
       "fix": "Rotate first, then purge/untrack; check every repo root for .env by name only, never read values.",
       "guardrail": "Never commit .env; scan repos for .env presence before push.",
       "agent": "Flint",
@@ -218,12 +219,13 @@
         "secrets",
         "git"
       ],
+      "severity": "high",
       "forbidden_patterns": [
         "^\\.env$"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "lesson-root-env-in-a-public-repo-is-a-live-credential-l-6685cf",
-      "created": "2026-12-24"
+      "id": "lesson-root-env-in-a-public-repo-is-a-live-credential-l-400280",
+      "created": "2026-12-25"
     }
   ],
   "conventions": [
@@ -237,8 +239,8 @@
         "reporting"
       ],
       "source": "~/MEMORY.md (standing rules, verified 2026-12-24)",
-      "id": "convention-honest-state-labels-24ce46",
-      "created": "2026-12-24"
+      "id": "convention-honest-state-labels-0eb757",
+      "created": "2026-12-25"
     }
   ]
 }
