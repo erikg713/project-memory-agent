@@ -10,7 +10,7 @@ Python 3.12, standard library only — no database, vector store, RAG
 pipeline or conversation store to run.
 
 This README describes the implementation as it exists in `pmemory/`
-(1,336 lines). Every number below comes from the code, the test suite,
+(2,352 lines). Every number below comes from the code, the test suite,
 or a labeled demo rerun.
 
 ## Quick start
@@ -27,11 +27,55 @@ python3 -m pmemory review src/app.py
 python3 -m pmemory review --diff change.diff        # or --prompt for LLM review pack
 python3 -m pmemory add-lesson "Title" --broke ... --fix ... --guardrail ... --agent "Claude Code" --forbid 'verify\s*=\s*False'
 python3 -m pmemory export        # datapack as Markdown
-python3 -m unittest discover -s tests -v            # 26 tests
+python3 -m unittest discover -s tests -v            # 43 tests
 ```
 
 All CLI output is JSON on stdout (except `export` and `review --prompt`,
 which print Markdown/text), so agents and scripts can consume it directly.
+
+## Upgrade 2026-12-25: the three problems, measured
+
+**1. Retrieval quality paradox** — hybrid scoring (TF-IDF cosine 0.65 +
+BM25 0.35, scaled by a bounded recency/authority multiplier so fresh
+authoritative records win ties but never outrank clearly relevant ones),
+synonym + typo-tolerant (adjacent-transposition) query expansion, and a
+score breakdown on every result. `pmemory eval` runs a labeled paraphrase
+set (16 answerable queries + 1 true gap) in legacy TF-IDF mode vs hybrid:
+recall@1 0.8125 → 0.875, recall@3/@5/@10 0.9375 → 1.0, MRR 0.875 → 0.927
+(small-n, directional — the harness is the point, rerun it on your pack).
+`pmemory gaps "<query>" ...` reports asked-vs-covered with term coverage %.
+`pmemory advise "<task>" --current-budget N` evaluates budgets by relevance
+mass captured and flags too-small (<70% captured) / too-large with evidence;
+smallest budget at >=90% is recommended.
+
+**2. Context silos** — `pmemory sync --root <repo> [--watch N --interval S]`
+polls the datapack and all four rules files, regenerates drifted files, and
+reports events. `pmemory capture lesson|decision|standard|convention
+"<title>" --text ... --agent "Cursor" --session <id> [--root <repo>]` records
+a session decision once, with provenance, and syncs every agent.
+`pmemory registry add|list|remove` tracks multiple project datapacks.
+`pmemory merge base ours theirs [--strategy report|ours|theirs] [--out f]`
+three-way merges team edits by record id; both-modified and
+delete-vs-modify are named conflicts, never silent (report mode never
+deletes).
+
+**3. Infrastructure inefficiency** — still one JSON datapack + stdlib.
+`pmemory export-bundle` / `import-bundle` move memory as a single
+checksummed file (tamper = refusal). Incremental index re-indexes only
+changed records; cache invalidates on datapack version bump.
+`pmemory cost "<task>" ... [--price-per-1k X]` reports naive full-dump vs
+packed tokens (Sentenial-X pack, 3 tasks @800 budget: 4,401 → 1,442
+estimated tokens, 67.2% saved). `pmemory verify-local` scans the package
+imports and proves the claim: stdlib only, zero network modules, no DB /
+vector store / RAG pipeline / conversation store to run or pay for
+(optional guarded `langchain_core` import reported, not hidden).
+
+**Sentenial-X datapack (staged):** `init --seed-sentenial-x` seeds 15 cited
+records (fail-closed, defensive-only boundary, auth-every-route, scan
+boundary, pricing/gates, audit lessons) into `datapack-sentenial-x/`, with
+generated rules files in `examples/sentenial-x/` (drift-verified in sync).
+Nothing is pushed to the Sentenial-X repo — that stays Erik's call.
+
 
 ## Architecture
 
@@ -478,7 +522,7 @@ review, then merges after a clean one. Rerun 2026-12-24:
 
 ## Testing
 
-26 tests, `python3 -m unittest discover -s tests`, stdlib `unittest`,
+43 tests, `python3 -m unittest discover -s tests`, stdlib `unittest`,
 no fixtures beyond temp dirs:
 
 - `tests/test_pmemory.py` (10): seed round-trip + citations, add all
@@ -514,7 +558,7 @@ no fixtures beyond temp dirs:
 
 ## Honest limits
 
-- Retrieval is TF-IDF + synonyms, not embeddings; deep paraphrase can
+- Retrieval is hybrid TF-IDF/BM25/recency/authority + synonyms/typos, not embeddings; deep paraphrase can
   still miss — but misses surface as gaps, not silence.
 - Deterministic review covers machine-checkable patterns + Python AST
   checks. Other languages and semantic rules need the LLM prompt pack

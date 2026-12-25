@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "project": "Sentenial-X",
+  "version": 16,
+  "created": "2026-12-25",
+  "standards": [
+    {
+      "title": "Fail closed, no fallback secrets",
+      "text": "Security code fails closed: missing operator key, webhook secret, or attestation means refuse (401/503), never allow. Unset env must never fall back to a known credential.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "2026-12-25 audit found three hardcoded fallback secrets; unset env was a known credential, not fail-closed.",
+      "forbidden_patterns": [
+        "(?i)(api[_-]?key|secret|password)\\s*=\\s*os\\.environ\\.get\\([^,]+,\\s*['\\\"][^'\\\"]+['\\\"]\\)"
+      ],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "auth",
+        "sentenial-x"
+      ],
+      "source": "~/workspace/your_files/sentenial-x-api-audit-2026-12-25.md",
+      "id": "standard-fail-closed-no-fallback-secrets-095d50",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Defensive-only product boundary",
+      "text": "Defensive only: Sentenial-X finds what an AI attacker finds first, then Premium applies fixes/honeypots/quarantine. No exploit execution, no run-exploit-against-target endpoints, no WormGPT branding in the sellable product \u2014 adversary-emulation planning and vuln/KEV inventory are the defensive equivalents.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Erik 2026-12-17 add-ons; audit reframing 2026-12-25.",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "product",
+        "sentenial-x"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "standard-defensive-only-product-boundary-7e475f",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Auth on every route, constant-time compare",
+      "text": "Every registered route requires auth. Middleware that is defined but never added, or unimportable, is no auth. Compare keys with compare_digest, never !=. Debug/status dumps are operator-gated.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "2026-12-25 audit: no auth on any registered route; orchestrator execute and /debug/status were open.",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "auth",
+        "api"
+      ],
+      "source": "~/workspace/your_files/sentenial-x-api-audit-2026-12-25.md",
+      "id": "standard-auth-on-every-route-constant-time-compare-2df7a8",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "No secrets in repo or chat; rotate on exposure",
+      "text": "Secrets never in chat, markdown, code, or committed env files. Check repo roots for .env presence by name only, never read values. A committed env file means rotate everything in it first.",
+      "severity": "critical",
+      "scope": [
+        "**/*.md",
+        "**/*.py",
+        "**/*.js",
+        "**/*.ts"
+      ],
+      "rationale": ".env.development committed at Sentenial-X repo root (872 B, values unread), found 2026-12-25.",
+      "forbidden_patterns": [
+        "(?i)(api[_-]?key|secret|password)\\s*=\\s*['\\\"][A-Za-z0-9_\\-]{16,}['\\\"]"
+      ],
+      "required_patterns": [],
+      "tags": [],
+      "source": "~/workspace/your_files/sentenial-x-api-audit-2026-12-25.md",
+      "id": "standard-no-secrets-in-repo-or-chat-rotate-on-exposure-58502b",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Authorized-target scan boundary",
+      "text": "Scan boundary: only Erik's LAN (10.0.0.0/24), his own servers, and registered/authorized targets, with the authorized target written into the command itself. Unconfirmed ranges are not scanned.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "security",
+        "scanning",
+        "authorization"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "standard-authorized-target-scan-boundary-a8fd05",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Real, launch-ready, honest state labels",
+      "text": "Everything built is REAL and launch ready: no simulations, placeholders, mock auth, or fabricated metrics. Where a part needs Erik's key/account/tap, name that exact gate instead of faking it. Report state honestly: local / staged / launch-mode / live.",
+      "severity": "critical",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Erik 2026-11-11 / 2026-12-06; audit found fabricated mock metrics (1,337 threats blocked) in api/server.py.",
+      "forbidden_patterns": [
+        "\\bTODO:\\s*implement\\b",
+        "fake[_ ]pass",
+        "mock_auth"
+      ],
+      "required_patterns": [],
+      "tags": [
+        "quality",
+        "launch",
+        "reporting"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "standard-real-launch-ready-honest-state-labels-9135fb",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Separate database and payment account per product",
+      "text": "Distinct products stay distinct, including data and accounts: Sentenial-X has its own Atlas database/cluster/user and its own Stripe account. Key, webhook secret, and prices must all come from the Sentenial-X Stripe account, never Rat Trap's.",
+      "severity": "high",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "Separate Atlas databases ordered 2026-12-20; Stripe account mismatch found in production state.",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "architecture",
+        "data",
+        "billing"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "standard-separate-database-and-payment-account-per-produc-105abe",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Tests with every change, report the count",
+      "text": "Tests with every change: run the full suite before calling it done and report the count. Hardening fixes ship with regression tests; the local agent suite was 689/689 on 2026-12-24.",
+      "severity": "high",
+      "scope": [
+        "**/*"
+      ],
+      "rationale": "",
+      "forbidden_patterns": [],
+      "required_patterns": [],
+      "tags": [
+        "quality",
+        "tests"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "standard-tests-with-every-change-report-the-count-6d8988",
+      "created": "2026-12-25"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Sentenial-X is the sole goal until 100% production and sellable",
+      "context": "Many open projects; income is the driver.",
+      "decision": "Superseding focus 2026-12-17: stop/slow AI attacks by finding what an AI attacker finds first, for everyone (home/phone/Wi-Fi/SMB/enterprise), licensable, Premium apply-fixes/honeypots/quarantine. Other projects wait unless Erik redirects or a deadline/money/security item forces a ping.",
+      "consequences": "Explicit redirects still get built, then return to Sentenial-X.",
+      "date": "2026-12-25",
+      "supersedes": null,
+      "tags": [
+        "priority",
+        "product"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "decision-sentenial-x-is-the-sole-goal-until-100-productio-52335d",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Pricing: Free / Home $29.95 (<=10 endpoints) / Business $6.99 per endpoint (min 10) / Enterprise custom",
+      "context": "Checkout-first sequence to afford the team.",
+      "decision": "Approved by Erik 2026-12-19. Checkout stays off until STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET from the Sentenial-X Stripe account are set in Vercel Production by Erik (paste-only, never chat), then redeploy/verify/test.",
+      "consequences": "Billing verified false until that gate; never claim checkout is open before it.",
+      "date": "2026-12-25",
+      "supersedes": null,
+      "tags": [
+        "pricing",
+        "billing",
+        "gate"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "decision-pricing-free-home-29-95-10-endpoints-business-6--cad446",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Premium enforcement is dry-run until gated infrastructure exists",
+      "context": "Apply-fixes/honeypots/quarantine and Wi-Fi blocking need a real enforcement point.",
+      "decision": "Premium runs dry-run; live blocking waits on enforcement IPv4 + allowlist. Agent webhook stays fail-closed pending WEBHOOK_SECRET.",
+      "consequences": "No claim of live blocking before the gate is met.",
+      "date": "2026-12-25",
+      "supersedes": null,
+      "tags": [
+        "premium",
+        "enforcement",
+        "gate"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "decision-premium-enforcement-is-dry-run-until-gated-infra-7c8c18",
+      "created": "2026-12-25"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "README described an API that did not exist",
+      "broke": "2026-12-25 audit: api/server.py was a shell heredoc saved as the file (quickstart/Docker could not run), documented endpoints did not exist at those paths, auth middleware was never added and unimportable.",
+      "fix": "Audit docs against the real tree before deploy/sell claims; contract-test every documented endpoint.",
+      "guardrail": "Never call an API production-grade from its README; verify entrypoint, auth, and endpoints in code.",
+      "agent": "Flint",
+      "tags": [
+        "api",
+        "docs",
+        "verification"
+      ],
+      "severity": "high",
+      "forbidden_patterns": [],
+      "source": "~/workspace/your_files/sentenial-x-api-audit-2026-12-25.md",
+      "id": "lesson-readme-described-an-api-that-did-not-exist-5344c5",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "Empty search proves nothing",
+      "broke": "Bare Gmail CLI searches missed Erik's main mailbox; real UPS hire mail was withheld three times as 'fabricated' (2026-12-14).",
+      "fix": "Always pass explicit --account; re-search the explicit source before calling a record nonexistent.",
+      "guardrail": "Never call a record nonexistent from a bare/empty result; say unverified until the explicit source is checked.",
+      "agent": "Flint",
+      "tags": [
+        "verification",
+        "gmail"
+      ],
+      "severity": "high",
+      "forbidden_patterns": [],
+      "source": "~/AGENTS.md lessons",
+      "id": "lesson-empty-search-proves-nothing-820ffa",
+      "created": "2026-12-25"
+    },
+    {
+      "title": "GitHub file reads can be stale without a ref",
+      "broke": "Ref-less get_file_contents after a merge showed pre-merge content, causing a redundant re-push (2026-12-12).",
+      "fix": "Verify post-push/merge contents at the full 40-char commit SHA.",
+      "guardrail": "Abbreviated SHAs fail as refs; pin verification reads.",
+      "agent": "Flint",
+      "tags": [
+        "github",
+        "verification"
+      ],
+      "severity": "high",
+      "forbidden_patterns": [],
+      "source": "~/AGENTS.md lessons",
+      "id": "lesson-github-file-reads-can-be-stale-without-a-ref-e3ffdc",
+      "created": "2026-12-25"
+    }
+  ],
+  "conventions": [
+    {
+      "title": "Name the exact remaining gate",
+      "text": "Name the exact gate that remains (key, account, tap, host) in every status report; 'done' without the gate named is not done.",
+      "scope": [
+        "**/*"
+      ],
+      "tags": [
+        "reporting"
+      ],
+      "source": "~/MEMORY.md (verified 2026-12-24/25)",
+      "id": "convention-name-the-exact-remaining-gate-a2621e",
+      "created": "2026-12-25"
+    }
+  ]
+}

@@ -6,7 +6,9 @@ import json
 import os
 
 from .adapters import drift_check
-from .retrieval import context_pack, search
+from .evaluate import compare_modes, gap_report
+from .retrieval import advise_budget, context_pack, search
+from .silos import capture as _capture
 from .review import review_diff
 from .store import Datapack
 
@@ -20,6 +22,8 @@ reads from it, none keeps a private copy.
 - When a mistake is fixed, record_lesson immediately so every other agent inherits the guardrail.
 - Review changes with review_diff against team memory; violations cite rule ids.
 - Rules files are generated; never hand-edit them, check drift_check instead.
+- Measure retrieval with eval_retrieval (recall@k before/after); report gaps, never guess past them.
+- Size context with advise_budget; too small starves recall, too large wastes tokens.
 - Never invent a standard. If memory has no record, say so: that is a gap to record, not fill."""
 
 
@@ -51,6 +55,30 @@ def drift_check_tool(root: str = ".") -> str:
     return json.dumps(drift_check(_pack(), root), default=str)
 
 
+def eval_retrieval_tool() -> str:
+    c = compare_modes(_pack())
+    return json.dumps({"before_tfidf": c["before_tfidf"]["recall_at_k"],
+                       "after_hybrid": c["after_hybrid"]["recall_at_k"],
+                       "recall_delta": c["recall_delta"],
+                       "mrr_delta": c["mrr_delta"]}, default=str)
+
+
+def gap_report_tool(queries_csv: str) -> str:
+    queries = [q.strip() for q in queries_csv.split(";") if q.strip()]
+    return json.dumps(gap_report(_pack(), queries), default=str)
+
+
+def advise_budget_tool(task: str, current_budget: int = 0) -> str:
+    return json.dumps(advise_budget(_pack(), task,
+                                    current_budget=current_budget or None),
+                      default=str)
+
+
+def capture_tool(kind: str, title: str, text: str = "", agent: str = "") -> str:
+    return json.dumps(_capture(_pack(), kind, title, text=text, agent=agent),
+                      default=str)
+
+
 try:
     from langchain_core.tools import tool
 
@@ -59,8 +87,13 @@ try:
     record_lesson_tool = tool(record_lesson_tool)
     review_diff_tool = tool(review_diff_tool)
     drift_check_tool = tool(drift_check_tool)
+    eval_retrieval_tool = tool(eval_retrieval_tool)
+    gap_report_tool = tool(gap_report_tool)
+    advise_budget_tool = tool(advise_budget_tool)
+    capture_tool = tool(capture_tool)
 except ImportError:
     pass
 
 TOOLS = [context_pack_tool, search_memory_tool, record_lesson_tool,
-         review_diff_tool, drift_check_tool]
+         review_diff_tool, drift_check_tool, eval_retrieval_tool,
+         gap_report_tool, advise_budget_tool, capture_tool]
